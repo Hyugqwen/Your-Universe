@@ -1,0 +1,127 @@
+@import 'leaflet/dist/leaflet.css';
+
+/* Custom Overrides for Leaflet Dark Mode Pins */
+.leaflet-container {
+  background: #020617 !important;
+  outline: none;
+}
+
+.custom-pin-container {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+}
+
+/* Glowing Map Stars */
+.map-star-container {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+}
+
+.map-star {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 6px rgba(59, 130, 246, 0.8), 0 0 10px 2px white;
+  transition: all 0.2s ease-out;
+}
+
+.map-star-container:hover .map-star {
+  transform: scale(2);
+  box-shadow: 0 0 30px 10px rgba(59, 130, 246, 1), 0 0 15px 4px white;
+}
+
+/* Google Maps Style Teardrop Pin (For Selection Only) */
+.teardrop-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  background: #3b82f6;
+  position: absolute;
+  transform: rotate(-45deg);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: -2px 2px 5px rgba(0,0,0,0.3);
+  border: 2px solid white;
+}
+
+.teardrop-pin::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  margin: 8px 0 0 8px;
+  background: #020617;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.custom-pin-container:hover .teardrop-pin {
+  transform: rotate(-45deg) scale(1.25);
+  background: #60a5fa;
+  box-shadow: -5px 5px 15px rgba(59, 130, 246, 0.5);
+}
+
+.selected-teardrop {
+  background: #ffffff !important;
+}
+
+.selected-teardrop::after {
+  background: #3b82f6 !important;
+}
+
+/* Galaxy Clusters (Nebulae) */
+.galaxy-cluster {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.cluster-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation: galactic-pulse 4s infinite ease-in-out;
+  z-index: 1;
+}
+
+.cluster-count {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 10px;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  font-family: monospace;
+}
+
+/* Cluster Sizes */
+.cluster-small .cluster-glow {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.7) 0%, rgba(59, 130, 246, 0.2) 50%, rgba(59, 130, 246, 0) 80%);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+.cluster-medium .cluster-glow {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.8) 0%, rgba(59, 130, 246, 0.4) 40%, rgba(59, 130, 246, 0) 80%);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+}
+
+.cluster-large .cluster-glow {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(147, 197, 253, 0.6) 30%, rgba(59, 130, 246, 0.2) 60%, rgba(59, 130, 246, 0) 90%);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes galactic-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
